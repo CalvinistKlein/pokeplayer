@@ -360,6 +360,56 @@
       </div>
     </div>
 
+    <h2>Decision Log</h2>
+    <div class="card" style="margin-bottom: 24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Decision</th>
+            <th>Rationale</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ADR-001</code></td>
+            <td>Embed <code>libmgba.so.0.10.2</code> via <code>ctypes</code> (<code>src/embedded_mgba.py</code>)</td>
+            <td>Direct RAM reads &amp; 60 fps framebuffer without Lua TCP IPC overhead.</td>
+            <td><span class="badge b-ok">Active</span></td>
+          </tr>
+          <tr>
+            <td><code>ADR-002</code></td>
+            <td>Deterministic-first battle &amp; A* pathfinding before LLM calls</td>
+            <td>Avoids LLM latency and errors on Gen 3 damage math &amp; warp-safe navigation.</td>
+            <td><span class="badge b-ok">Active</span></td>
+          </tr>
+          <tr>
+            <td><code>ADR-003</code></td>
+            <td>Enforce prompt budgets (<code>2600</code>/<code>2200</code>) + Caveman compression</td>
+            <td>Keeps <code>gemma4:12b</code> prefill fast inside <code>num_ctx=20480</code>.</td>
+            <td><span class="badge b-ok">Active</span></td>
+          </tr>
+          <tr>
+            <td><code>ADR-004</code></td>
+            <td>Exclude ROMs, saves, savestates, <code>.kiosk-profile/</code>, and runtime logs from Git</td>
+            <td>Prevents copyright/credential leaks and keeps repo at 99 tracked files.</td>
+            <td><span class="badge b-ok">Enforced</span></td>
+          </tr>
+          <tr>
+            <td><code>ADR-005</code></td>
+            <td>Document hotspots first; defer risky <code>agent_loop.py</code> split</td>
+            <td>Keeps live runtime stable and all 40/40 unit tests green.</td>
+            <td><span class="badge b-ok">Active</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin: 12px 0 0; font-size: 0.88rem; color: var(--muted);">
+        Runtime AI decisions are recorded in <code>state/plan_state.json</code>, <code>state/journal.json</code>,
+        and <code>state/run_log.jsonl</code>. Full details in <code>DECISION_LOG.md</code>.
+      </p>
+    </div>
+
     <h2>Recommended Refactoring Roadmap</h2>
     <div class="card">
       <table>

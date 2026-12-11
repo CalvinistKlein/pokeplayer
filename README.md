@@ -115,5 +115,7 @@ python3 -m unittest discover -s tests -v
 
 - [`AGENTS.md`](AGENTS.md) — Operational runbook, remote host workflow, and agent rules
 - [`CODE_QUALITY.md`](CODE_QUALITY.md) — Static metrics, architectural strengths, code smells, and refactoring roadmap
+- [`CODE_QUALITY_REPORT.html`](CODE_QUALITY_REPORT.html) — Visual executive summary &amp; code quality report
+- [`DECISION_LOG.md`](DECISION_LOG.md) — Engineering ADRs &amp; runtime agent decision log structure
 - [`NOTES.md`](NOTES.md) — Hardware & architectural continuity notes
 - [`walkthrough/WALKTHROUGH.md`](walkthrough/WALKTHROUGH.md) — Game progression milestones & pitfalls
