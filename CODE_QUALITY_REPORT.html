@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokePlayer — Code Quality &amp; Architecture Report</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #263348;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 32px 20px 64px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.85rem; color: #f8fafc; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 32px 0 14px;
+      color: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; margin: 4px 0; color: #f8fafc; }
+    .kpi-sub { font-size: 0.85rem; color: var(--muted); }
+    .summary-box {
+      background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
+      border: 1px solid #3b82f6;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+    .summary-box p { margin: 0 0 10px; }
+    .summary-box p:last-child { margin-bottom: 0; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .b-ok { background: rgba(34, 197, 94, 0.16); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .b-warn { background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .b-high { background: rgba(239, 68, 68, 0.16); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.4); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #7dd3fc;
+    }
+    .bar-wrap {
+      width: 100px;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .bar-fill { height: 100%; background: var(--accent); }
+    .bar-fill.high { background: var(--red); }
+    .bar-fill.warn { background: var(--amber); }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>PokePlayer — Code Quality Report</h1>
+        <div class="subtitle">Pokémon LeafGreen AI (<code>BPGE</code> Rev 1) &middot; Embedded <code>libmgba 0.10.2</code> + Ollama</div>
+      </div>
+      <div class="meta">
+        Repository: <code>CalvinistKlein/pokeplayer</code><br />
+        Generated: 2026-12-11 &middot; Tracked files: 99
+      </div>
+    </header>
+
+    <h2>Executive Summary</h2>
+    <div class="summary-box">
+      <p>
+        <strong>Overall Assessment:</strong> <span class="badge b-warn">Functional &amp; Tested / High Concentration Risk</span>
+        The codebase reliably drives Pokémon LeafGreen end-to-end with strong deterministic safety rails and
+        <strong>40/40 passing unit tests</strong> (<code>0.467s</code>). However, core runtime logic is heavily
+        concentrated in a few large modules—most notably <code>src/agent_loop.py</code> (2,836 LOC) and
+        <code>src/leafgreen_ram.py</code> (1,190 LOC)—with <strong>41 broad <code>except Exception</code></strong>
+        blocks across <code>src/</code>.
+      </p>
+      <p>
+        <strong>Immediate Priorities:</strong> (1) Split <code>AgentWorker._execute_tool</code> (863L) and
+        <code>AgentWorker._run_iteration</code> (768L) into focused helpers; (2) separate HTML presentation from
+        RAM decoding in <code>src/leafgreen_ram.py</code>; (3) narrow broad exception handlers in
+        <code>src/agent_loop.py</code> and <code>src/web_stream.py</code>; (4) remove legacy <code>*.bak</code>
+        snapshot folders now that the project is tracked in Git.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="kpi-label">Source Size</div>
+        <div class="kpi-value">10,764 LOC</div>
+        <div class="kpi-sub">16 Python files in <code>src/</code></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Test Suite</div>
+        <div class="kpi-value">40 / 40</div>
+        <div class="kpi-sub">1,367 LOC across 4 test files (<code>0.467s</code>)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Top Hotspot</div>
+        <div class="kpi-value">2,836 LOC</div>
+        <div class="kpi-sub"><code>src/agent_loop.py</code> (26.3% of <code>src/</code>)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Broad Exceptions</div>
+        <div class="kpi-value">41</div>
+        <div class="kpi-sub"><code>except Exception</code> handlers in <code>src/</code></div>
+      </div>
+    </div>
+
+    <h2>Module-by-Module Metrics</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>LOC</th>
+          <th>Share</th>
+          <th>Broad <code>except</code></th>
+          <th>Largest Functions / Methods</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>src/agent_loop.py</code></td>
+          <td>2,836</td>
+          <td><span class="bar-wrap"><span class="bar-fill high" style="width:100%"></span></span>26%</td>
+          <td>12</td>
+          <td><code>_execute_tool</code> (863L), <code>_run_iteration</code> (768L), <code>_validate_action</code> (112L)</td>
+          <td><span class="badge b-high">Refactor</span></td>
+        </tr>
+        <tr>
+          <td><code>src/leafgreen_ram.py</code></td>
+          <td>1,190</td>
+          <td><span class="bar-wrap"><span class="bar-fill warn" style="width:42%"></span></span>11%</td>
+          <td>3</td>
+          <td><code>read_state</code> (439L), <code>find_path</code> (125L), <code>render_hud_html</code> (51L)</td>
+          <td><span class="badge b-warn">Split UI</span></td>
+        </tr>
+        <tr>
+          <td><code>src/ollama_brain.py</code></td>
+          <td>1,029</td>
+          <td><span class="bar-wrap"><span class="bar-fill warn" style="width:36%"></span></span>10%</td>
+          <td>2</td>
+          <td><code>run_executor</code> (176L), <code>run_planner</code> (156L), <code>build_planner_brief</code> (143L)</td>
+          <td><span class="badge b-warn">Monitor</span></td>
+        </tr>
+        <tr>
+          <td><code>src/web_ui.py</code></td>
+          <td>979</td>
+          <td><span class="bar-wrap"><span class="bar-fill warn" style="width:35%"></span></span>9%</td>
+          <td>5</td>
+          <td><code>do_POST</code> (86L), <code>do_GET</code> (36L)</td>
+          <td><span class="badge b-warn">Monitor</span></td>
+        </tr>
+        <tr>
+          <td><code>src/hud.py</code></td>
+          <td>878</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:31%"></span></span>8%</td>
+          <td>4</td>
+          <td><code>__init__</code> (274L), <code>on_state</code> (50L)</td>
+          <td><span class="badge b-ok">OK</span></td>
+        </tr>
+        <tr>
+          <td><code>src/web_stream.py</code></td>
+          <td>826</td>
+          <td><span class="bar-wrap"><span class="bar-fill warn" style="width:29%"></span></span>8%</td>
+          <td>11</td>
+          <td><code>move_kiosk</code> (65L), <code>push_chat</code> (44L), <code>refresh_status</code> (39L)</td>
+          <td><span class="badge b-warn">Narrow Catch</span></td>
+        </tr>
+        <tr>
+          <td><code>src/world_memory.py</code></td>
+          <td>687</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:24%"></span></span>6%</td>
+          <td>1</td>
+          <td><code>find_frontiers_and_targets</code> (197L), <code>find_map_routes</code> (152L)</td>
+          <td><span class="badge b-ok">OK</span></td>
+        </tr>
+        <tr>
+          <td><code>src/run_journal.py</code></td>
+          <td>538</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:19%"></span></span>5%</td>
+          <td>0</td>
+          <td><code>record_transition</code> (136L), <code>apply_planner_result</code> (51L)</td>
+          <td><span class="badge b-ok">Clean</span></td>
+        </tr>
+        <tr>
+          <td><code>src/state_snapshot.py</code></td>
+          <td>381</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:13%"></span></span>4%</td>
+          <td>0</td>
+          <td><code>compact_for_llm</code> (130L), <code>build_snapshot_dict</code> (96L)</td>
+          <td><span class="badge b-ok">Clean</span></td>
+        </tr>
+        <tr>
+          <td><code>src/gen3_battle.py</code></td>
+          <td>338</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:12%"></span></span>3%</td>
+          <td>0</td>
+          <td><code>build_battle_advisory</code> (68L), <code>expected_damage</code> (52L)</td>
+          <td><span class="badge b-ok">Clean</span></td>
+        </tr>
+        <tr>
+          <td><code>src/embedded_mgba.py</code></td>
+          <td>313</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:11%"></span></span>3%</td>
+          <td>0</td>
+          <td><code>_init_core</code> (56L), <code>__init__</code> (45L)</td>
+          <td><span class="badge b-ok">Clean</span></td>
+        </tr>
+        <tr>
+          <td><code>src/gen3_charset.py</code></td>
+          <td>285</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:10%"></span></span>3%</td>
+          <td>1</td>
+          <td><code>__init__</code> (50L), <code>read_map_signs_and_triggers</code> (33L)</td>
+          <td><span class="badge b-ok">Clean</span></td>
+        </tr>
+        <tr>
+          <td><code>src/stream_view.py</code></td>
+          <td>269</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:9%"></span></span>2%</td>
+          <td>1</td>
+          <td><code>__init__</code> (92L)</td>
+          <td><span class="badge b-ok">OK</span></td>
+        </tr>
+        <tr>
+          <td><code>src/mgba_client.py</code></td>
+          <td>145</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:5%"></span></span>1%</td>
+          <td>1</td>
+          <td><code>_send_cmd</code> (16L)</td>
+          <td><span class="badge b-warn">Legacy</span></td>
+        </tr>
+        <tr>
+          <td><code>src/config.py</code></td>
+          <td>69</td>
+          <td><span class="bar-wrap"><span class="bar-fill" style="width:2%"></span></span>1%</td>
+          <td>0</td>
+          <td>Configuration constants &amp; env overrides</td>
+          <td><span class="badge b-ok">Clean</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Strengths &amp; Key Findings</h2>
+    <div class="two-col">
+      <div class="card">
+        <strong>Architectural Strengths</strong>
+        <ul>
+          <li><strong>Deterministic-first control:</strong> Battle math (<code>gen3_battle.py</code>), world routing (<code>world_memory.py</code>), and RAM-verified menu recovery run before LLM calls.</li>
+          <li><strong>Token-budget discipline:</strong> <code>build_planner_brief</code> and <code>compact_for_llm</code> enforce strict prompt budgets and log metrics to <code>state/llm_metrics.jsonl</code>.</li>
+          <li><strong>High-signal regression tests:</strong> 40 unit tests guard against start-menu deadlocks, switch ping-pong, cooldown bypasses, and non-atomic saves.</li>
+          <li><strong>Clean core subsystems:</strong> <code>gen3_battle.py</code>, <code>embedded_mgba.py</code>, <code>run_journal.py</code>, and <code>state_snapshot.py</code> have 0 broad exception catches.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <strong>Primary Risks &amp; Technical Debt</strong>
+        <ul>
+          <li><strong>God methods in <code>agent_loop.py</code>:</strong> <code>_execute_tool</code> (863L) and <code>_run_iteration</code> (768L) combine orchestration, battle, menu, and movement logic.</li>
+          <li><strong>Mixed concerns:</strong> <code>leafgreen_ram.py</code> embeds <code>render_hud_html</code>; <code>web_stream.py</code> mixes Qt ticking, HTTP serving, and <code>wmctrl</code> X11 calls.</li>
+          <li><strong>Broad exception masking:</strong> 12 catches in <code>agent_loop.py</code> and 11 in <code>web_stream.py</code> can obscure root causes if <code>run_log.jsonl</code> stalls.</li>
+          <li><strong>Redundant backups:</strong> <code>backup_20261210/</code>, <code>src.bak.1796330927/</code>, and <code>*.bak</code> duplicate older code now superseded by Git.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Recommended Refactoring Roadmap</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Target</th>
+            <th>Action</th>
+            <th>Guardrail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge b-high">P1</span></td>
+            <td><code>src/agent_loop.py</code></td>
+            <td>Split <code>_execute_tool</code> into a tool-handler registry and extract phase helpers from <code>_run_iteration</code>.</td>
+            <td>Preserve <code>eres = None</code> guards on non-LLM steps.</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-warn">P2</span></td>
+            <td><code>src/web_stream.py</code> &amp; <code>src/agent_loop.py</code></td>
+            <td>Narrow <code>except Exception</code> blocks to specific I/O, JSON, or Qt errors and log tracebacks.</td>
+            <td>Verify <code>state/webstream.log</code> captures failures cleanly.</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-warn">P3</span></td>
+            <td><code>src/leafgreen_ram.py</code></td>
+            <td>Move <code>render_hud_html</code> to <code>src/hud.py</code> or <code>src/web_ui.py</code>.</td>
+            <td>Keep <code>read_state</code> and <code>find_path</code> pure RAM/grid logic.</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-ok">P4</span></td>
+            <td>Repo hygiene</td>
+            <td>Remove <code>backup_20261210/</code>, <code>src.bak.1796330927/</code>, and <code>*.bak</code> files.</td>
+            <td>Run <code>py_compile</code> and all 40 unit tests after cleanup.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      Verification baseline: <code>python3 -m py_compile src/*.py</code> (exit 0) &middot;
+      <code>python3 -m unittest discover -s tests -v</code> (40/40 OK in 0.467s) &middot;
+      See <code>README.md</code>, <code>CODE_QUALITY.md</code>, and <code>AGENTS.md</code>.
+    </footer>
+  </div>
+</body>
+</html>
