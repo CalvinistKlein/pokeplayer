@@ -1,0 +1,297 @@
+{
+  "ts": 1797014100.9603071,
+  "step": 633,
+  "in_game": true,
+  "in_battle": false,
+  "ui_screen": "OVERWORLD",
+  "battle_type": "NONE",
+  "active_battle_slot": 1,
+  "naming_screen": "NONE",
+  "map_name": "MtMoon_B2F",
+  "map_group": 1,
+  "map_num": 3,
+  "map_size": [
+    48,
+    40
+  ],
+  "indoors": true,
+  "pos": [
+    38,
+    14
+  ],
+  "facing": "DOWN",
+  "field_locked": false,
+  "walkable": {
+    "UP": true,
+    "DOWN": true,
+    "LEFT": true,
+    "RIGHT": true
+  },
+  "money": 3586,
+  "badges": [
+    "Boulder"
+  ],
+  "has_pokedex": true,
+  "key_items": [
+    "Teachy Tv",
+    "Tm Case"
+  ],
+  "bag_counts": {
+    "Star Piece": 1
+  },
+  "party": [
+    {
+      "slot": 1,
+      "species_id": 17,
+      "species": "Pidgeotto",
+      "nickname": "Diode",
+      "level": 22,
+      "hp": 36,
+      "max_hp": 63,
+      "hp_pct": 57,
+      "status": "OK",
+      "moves": [
+        "Tackle",
+        "Sand-Attack",
+        "Gust",
+        "Quick Attack"
+      ],
+      "pp": [
+        0,
+        15,
+        1,
+        30
+      ]
+    },
+    {
+      "slot": 2,
+      "species_id": 12,
+      "species": "Butterfree",
+      "nickname": "Inductor",
+      "level": 14,
+      "hp": 41,
+      "max_hp": 41,
+      "hp_pct": 100,
+      "status": "OK",
+      "moves": [
+        "Tackle",
+        "String Shot",
+        "Stun Spore",
+        "-"
+      ],
+      "pp": [
+        35,
+        40,
+        30,
+        0
+      ]
+    },
+    {
+      "slot": 3,
+      "species_id": 8,
+      "species": "Wartortle",
+      "nickname": "Resistor",
+      "level": 33,
+      "hp": 88,
+      "max_hp": 93,
+      "hp_pct": 94,
+      "status": "OK",
+      "moves": [
+        "Tackle",
+        "Tail Whip",
+        "Bubble",
+        "Withdraw"
+      ],
+      "pp": [
+        34,
+        30,
+        26,
+        40
+      ]
+    },
+    {
+      "slot": 4,
+      "species_id": 19,
+      "species": "Rattata",
+      "nickname": "Triode",
+      "level": 12,
+      "hp": 29,
+      "max_hp": 29,
+      "hp_pct": 100,
+      "status": "OK",
+      "moves": [
+        "Tackle",
+        "Tail Whip",
+        "Quick Attack",
+        "-"
+      ],
+      "pp": [
+        35,
+        30,
+        30,
+        0
+      ]
+    },
+    {
+      "slot": 5,
+      "species_id": 11,
+      "species": "Metapod",
+      "nickname": "Capacitor",
+      "level": 9,
+      "hp": 28,
+      "max_hp": 28,
+      "hp_pct": 100,
+      "status": "OK",
+      "moves": [
+        "Harden",
+        "-",
+        "-",
+        "-"
+      ],
+      "pp": [
+        30,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 6,
+      "species_id": 13,
+      "species": "Weedle",
+      "nickname": "Mosfet",
+      "level": 5,
+      "hp": 19,
+      "max_hp": 19,
+      "hp_pct": 100,
+      "status": "OK",
+      "moves": [
+        "Poison Sting",
+        "String Shot",
+        "-",
+        "-"
+      ],
+      "pp": [
+        35,
+        40,
+        0,
+        0
+      ]
+    }
+  ],
+  "party_lines": [
+    "[1] Diode Pidgeotto L22 36/63 OK [Tackle0 Sand-Attack15 Gust1 QuickAttack30]",
+    "[2] Inductor Butterfree L14 41/41 OK [Tackle35 StringShot40 StunSpore30]",
+    "[3] Resistor Wartortle L33 88/93 OK [Tackle34 TailWhip30 Bubble26 Withdraw40]",
+    "[4] Triode Rattata L12 29/29 OK [Tackle35 TailWhip30 QuickAttack30]",
+    "[5] Capacitor Metapod L9 28/28 OK [Harden30]",
+    "[6] Mosfet Weedle L5 19/19 OK [PoisonSting35 StringShot40]"
+  ],
+  "party_summary": {
+    "count": 6,
+    "alive": 6,
+    "fainted": 0,
+    "min_lv": 5,
+    "max_lv": 33,
+    "level_spread": 28,
+    "lowest_slot": 6,
+    "highest_slot": 3,
+    "needs_heal": false
+  },
+  "pc_box_mons": [],
+  "map_routes": {
+    "MtMoon_B1F": "enter_warp(5,10->MtMoon_B1F)",
+    "MtMoon_1F": "enter_warp(31,11->MtMoon_B1F)",
+    "Route4": "enter_warp(5,10->MtMoon_B1F)",
+    "CeruleanCity": "enter_warp(5,10->MtMoon_B1F)",
+    "Route3": "enter_warp(31,11->MtMoon_B1F)",
+    "Route4_PokemonCenter_1F": "enter_warp(31,11->MtMoon_B1F)",
+    "PewterCity": "enter_warp(31,11->MtMoon_B1F)",
+    "Route4_PokemonCenter_2F": "enter_warp(31,11->MtMoon_B1F)",
+    "PewterCity_Gym": "enter_warp(31,11->MtMoon_B1F)",
+    "PewterCity_House1": "enter_warp(31,11->MtMoon_B1F)"
+  },
+  "enemy": null,
+  "dialogue": "",
+  "warps": [
+    {
+      "x": 5,
+      "y": 10,
+      "to": "MtMoon_B1F",
+      "visits": 0,
+      "just_exited_cooldown": false,
+      "steps": 105
+    },
+    {
+      "x": 25,
+      "y": 21,
+      "to": "MtMoon_B1F",
+      "visits": 4,
+      "just_exited_cooldown": false,
+      "steps": 24,
+      "dest_pos": [
+        22,
+        18
+      ]
+    },
+    {
+      "x": 31,
+      "y": 11,
+      "to": "MtMoon_B1F",
+      "visits": 20,
+      "just_exited_cooldown": false,
+      "steps": 12,
+      "dest_pos": [
+        17,
+        5
+      ]
+    }
+  ],
+  "border_exits": [],
+  "frontiers": [
+    {
+      "x": 38,
+      "y": 7,
+      "dir": "NORTH",
+      "steps": 9
+    },
+    {
+      "x": 40,
+      "y": 10,
+      "dir": "NORTH",
+      "steps": 6
+    },
+    {
+      "x": 29,
+      "y": 10,
+      "dir": "WEST",
+      "steps": 15
+    },
+    {
+      "x": 25,
+      "y": 9,
+      "dir": "WEST",
+      "steps": 22
+    }
+  ],
+  "triggers": [],
+  "just_exited": "MtMoon_B1F",
+  "explored_pct": 85,
+  "npcs": [
+    {
+      "id": 2,
+      "x": 35,
+      "y": 12,
+      "dist": 5,
+      "kind": "npc"
+    },
+    {
+      "id": 1,
+      "x": 37,
+      "y": 21,
+      "dist": 8,
+      "kind": "npc"
+    }
+  ],
+  "local_map_9x9": "........#\n.....#..#\n.N......#\n........#\n.##.P....\n.##......\n.##......\n.##......\n####..##."
+}

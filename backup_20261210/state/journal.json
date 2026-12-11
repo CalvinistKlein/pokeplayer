@@ -1,0 +1,248 @@
+{
+  "objective": "Move West and North to reach the warp at (5,10) on MtMoon_B2F to access the Running Shoes and proceed to the basement warp.",
+  "objective_set_step": 1181,
+  "objective_attempts": 45,
+  "milestone_id": "02_mt_moon_to_cerulean",
+  "done": [
+    "Leveled Capacitor to Lv.7 (step 445)",
+    "Leveled Triode to Lv.7 (step 523)",
+    "Caught Weedle Lv.5 (step 539)",
+    "Leveled Triode to Lv.8 (step 636)",
+    "Leveled Resistor to Lv.30 (step 670)",
+    "Leveled Capacitor to Lv.8 (step 770)",
+    "Caught Weedle Lv.5 (step 779)",
+    "Caught Weedle Lv.5 (step 836)",
+    "Leveled Capacitor to Lv.9 (step 949)",
+    "Leveled Triode to Lv.9 (step 1173)",
+    "Caught Weedle Lv.5 (step 1184)",
+    "Leveled Diode to Lv.14 (step 1296)",
+    "Leveled Inductor to Lv.12 (step 1466)",
+    "Caught Weedle Lv.5 (step 1686)",
+    "Leveled Resistor to Lv.31 (step 1990)",
+    "Seeded party: Rattata Lv.9, Caterpie Lv.12, Wartortle Lv.31, Pidgey Lv.14, Metapod Lv.9, Weedle Lv.5",
+    "Obtained Pokedex",
+    "Earned badge: Boulder",
+    "Key item: Teachy Tv",
+    "Key item: Tm Case"
+  ],
+  "history_summary": "... then navigate back toward MtMoon_1F | Completed objective: Exit Route4_PokemonCenter_1F to Route4 and head toward the next objective.; Caught Weedle Lv.5 | Completed objective: Exit Route4_PokemonCenter_1F to Route4 and head toward the next objective.; Obtained Pokedex; Earned badge: Boulder | Caught Weedle Lv.5 | Caught Weedle Lv.5; Obtained Pokedex; Earned badge: Boulder | Caught Weedle Lv.5",
+  "failed": [
+    {
+      "what": "enter_warp(5,10) [unreachable from current position] x3",
+      "map": "MtMoon_B2F",
+      "step": 2172,
+      "count": 3
+    },
+    {
+      "what": "Stuck for 2 steps (last: enter_warp(5,10) [unreachable from current position]) x2",
+      "map": "MtMoon_B2F",
+      "step": 2172,
+      "count": 2
+    },
+    {
+      "what": "enter_warp(5,10) [unreachable from current position] -> repeat_mix(UP)(SOUTH frontier 16,14) [5 step x2",
+      "map": "MtMoon_B2F",
+      "step": 2173,
+      "count": 2
+    },
+    {
+      "what": "Action 'enter_warp(5,10)' repeated 2x on MtMoon_B2F without progress x3",
+      "map": "MtMoon_B2F",
+      "step": 2173,
+      "count": 3
+    },
+    {
+      "what": "enter_warp(5,10) [unreachable from current position] -> repeat_mix(UP)(EAST frontier 16,14) [4 steps",
+      "map": "MtMoon_B2F",
+      "step": 2140,
+      "count": 1
+    },
+    {
+      "what": "reject(walk_to(5,13): wall tile in MtMoon_B2F)",
+      "map": "MtMoon_B2F",
+      "step": 2175,
+      "count": 1
+    }
+  ],
+  "notes": [
+    "Current position is (13,8). Target is (5,10). Need to move 8 units West and 2 units North.",
+    "Current position (15,11) is East of the target (5,10). Move West 10 units, then North 1 unit.",
+    "Target warp is at (5,10). Current pos is (16,10). Need to move 11 units West.",
+    "Previous attempts failed because the warp was unreachable from your current position. Focus on pure movement West/North ",
+    "Previous failures were due to attempting the warp from the wrong side of the map. Focus on Westward movement first."
+  ],
+  "seen_maps": [
+    "PewterCity",
+    "PewterCity_Gym",
+    "PewterCity_PokemonCenter_1F",
+    "PewterCity_Museum_1F",
+    "PewterCity_Museum_2F",
+    "PewterCity_Mart",
+    "Route2",
+    "PewterCity_House1",
+    "Route2_ViridianForest_NorthEntrance",
+    "ViridianForest",
+    "Route3",
+    "Route4",
+    "Route4_PokemonCenter_1F",
+    "MtMoon_1F",
+    "MtMoon_B1F",
+    "MtMoon_B2F"
+  ],
+  "action_weights": {
+    "MtMoon_B2F|enter_warp(5,10) [unreachable from current position]": {
+      "w": 181.11,
+      "hits": 25,
+      "step": 2172,
+      "map": "MtMoon_B2F",
+      "action": "enter_warp(5,10) [unreachable from current position]"
+    },
+    "MtMoon_B2F|enter_warp(5,10) [unreachable from current position] -> repeat_mix(up)(south frontier 11,2": {
+      "w": 131.16,
+      "hits": 18,
+      "step": 1962,
+      "map": "MtMoon_B2F",
+      "action": "enter_warp(5,10) [unreachable from current position] -> repeat_mix(UP)(SOUTH frontier 11,2"
+    },
+    "MtMoon_B2F|stuck for 2 steps (last: enter_warp(5,10) [unreachable from current position])": {
+      "w": 88.53,
+      "hits": 10,
+      "step": 2172,
+      "map": "MtMoon_B2F",
+      "action": "Stuck for 2 steps (last: enter_warp(5,10) [unreachable from current position])"
+    },
+    "MtMoon_B2F|action 'enter_warp(5,10)' repeated 2x on mtmoon_b2f without progress": {
+      "w": 200.0,
+      "hits": 28,
+      "step": 2173,
+      "map": "MtMoon_B2F",
+      "action": "Action 'enter_warp(5,10)' repeated 2x on MtMoon_B2F without progress"
+    },
+    "MtMoon_B2F|stuck for 2 steps (last: enter_warp(5,10) [approaching, 7 steps [blocked]])": {
+      "w": 53.42,
+      "hits": 5,
+      "step": 2120,
+      "map": "MtMoon_B2F",
+      "action": "Stuck for 2 steps (last: enter_warp(5,10) [approaching, 7 steps [blocked]])"
+    },
+    "MtMoon_B2F|enter_warp(5,10)": {
+      "w": 21.85,
+      "hits": 3,
+      "step": 2122,
+      "map": "MtMoon_B2F",
+      "action": "enter_warp(5,10)"
+    },
+    "MtMoon_B2F|action 'enter_warp(5,10)' repeated 3x on mtmoon_b2f without progress": {
+      "w": 34.58,
+      "hits": 3,
+      "step": 2122,
+      "map": "MtMoon_B2F",
+      "action": "Action 'enter_warp(5,10)' repeated 3x on MtMoon_B2F without progress"
+    },
+    "MtMoon_B2F|stuck for 2 steps (last: press(a x1))": {
+      "w": 39.54,
+      "hits": 4,
+      "step": 2010,
+      "map": "MtMoon_B2F",
+      "action": "Stuck for 2 steps (last: press(A x1))"
+    },
+    "MtMoon_B2F|stuck for 3 steps (last: press(b x1))": {
+      "w": 19.77,
+      "hits": 2,
+      "step": 2011,
+      "map": "MtMoon_B2F",
+      "action": "Stuck for 3 steps (last: press(B x1))"
+    },
+    "MtMoon_B2F|stuck for 3 steps (last: press(a x1))": {
+      "w": 19.77,
+      "hits": 2,
+      "step": 2006,
+      "map": "MtMoon_B2F",
+      "action": "Stuck for 3 steps (last: press(A x1))"
+    },
+    "MtMoon_B2F|stuck for 4 steps (last: press(a x1))": {
+      "w": 19.77,
+      "hits": 2,
+      "step": 2007,
+      "map": "MtMoon_B2F",
+      "action": "Stuck for 4 steps (last: press(A x1))"
+    },
+    "MtMoon_B2F|reject(walk_to(5,22): wall tile in mtmoon_b2f)": {
+      "w": 19.77,
+      "hits": 2,
+      "step": 2014,
+      "map": "MtMoon_B2F",
+      "action": "reject(walk_to(5,22): wall tile in MtMoon_B2F)"
+    },
+    "MtMoon_B2F|action 'reject(walk_to(5,22): wall tile in mtmoon_b2f)' repeated 2x on mtmoon_b2f without ": {
+      "w": 9.89,
+      "hits": 1,
+      "step": 2014,
+      "map": "MtMoon_B2F",
+      "action": "Action 'reject(walk_to(5,22): wall tile in MtMoon_B2F)' repeated 2x on MtMoon_B2F without "
+    },
+    "MtMoon_B2F|reject(walk_to(5,22): wall tile in mtmoon_b2f) -> repeat_mix(down)(south frontier 11,26) [": {
+      "w": 9.89,
+      "hits": 1,
+      "step": 2015,
+      "map": "MtMoon_B2F",
+      "action": "reject(walk_to(5,22): wall tile in MtMoon_B2F) -> repeat_mix(DOWN)(SOUTH frontier 11,26) ["
+    },
+    "MtMoon_B2F|action 'reject(walk_to(5,22): wall tile in mtmoon_b2f)' repeated 3x on mtmoon_b2f without ": {
+      "w": 9.89,
+      "hits": 1,
+      "step": 2015,
+      "map": "MtMoon_B2F",
+      "action": "Action 'reject(walk_to(5,22): wall tile in MtMoon_B2F)' repeated 3x on MtMoon_B2F without "
+    },
+    "MtMoon_B2F|enter_warp(5,10) [unreachable from current position] -> repeat_mix(up)(east frontier 18,14": {
+      "w": 10.75,
+      "hits": 1,
+      "step": 2031,
+      "map": "MtMoon_B2F",
+      "action": "enter_warp(5,10) [unreachable from current position] -> repeat_mix(UP)(EAST frontier 18,14"
+    },
+    "MtMoon_B2F|enter_warp(5,10) [unreachable from current position] -> repeat_mix(up)(south frontier 18,1": {
+      "w": 11.68,
+      "hits": 1,
+      "step": 2051,
+      "map": "MtMoon_B2F",
+      "action": "enter_warp(5,10) [unreachable from current position] -> repeat_mix(UP)(SOUTH frontier 18,1"
+    },
+    "MtMoon_B2F|enter_warp(5,10) [unreachable from current position] -> repeat_mix(up)(south frontier 16,1": {
+      "w": 90.34,
+      "hits": 7,
+      "step": 2173,
+      "map": "MtMoon_B2F",
+      "action": "enter_warp(5,10) [unreachable from current position] -> repeat_mix(UP)(SOUTH frontier 16,1"
+    },
+    "MtMoon_B2F|enter_warp(5,10) [unreachable from current position] -> repeat_mix(down)(south frontier 16": {
+      "w": 11.68,
+      "hits": 1,
+      "step": 2058,
+      "map": "MtMoon_B2F",
+      "action": "enter_warp(5,10) [unreachable from current position] -> repeat_mix(DOWN)(SOUTH frontier 16"
+    },
+    "MtMoon_B2F|stuck for 2 steps (last: enter_warp(5,10) [approaching, 5 steps [blocked]])": {
+      "w": 11.68,
+      "hits": 1,
+      "step": 2073,
+      "map": "MtMoon_B2F",
+      "action": "Stuck for 2 steps (last: enter_warp(5,10) [approaching, 5 steps [blocked]])"
+    },
+    "MtMoon_B2F|enter_warp(5,10) [unreachable from current position] -> repeat_mix(up)(east frontier 16,14": {
+      "w": 13.8,
+      "hits": 1,
+      "step": 2140,
+      "map": "MtMoon_B2F",
+      "action": "enter_warp(5,10) [unreachable from current position] -> repeat_mix(UP)(EAST frontier 16,14"
+    },
+    "MtMoon_B2F|reject(walk_to(5,13): wall tile in mtmoon_b2f)": {
+      "w": 15.0,
+      "hits": 1,
+      "step": 2175,
+      "map": "MtMoon_B2F",
+      "action": "reject(walk_to(5,13): wall tile in MtMoon_B2F)"
+    }
+  }
+}

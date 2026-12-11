@@ -1,0 +1,18 @@
+{
+  "milestone_id": "02_mt_moon_to_cerulean",
+  "milestone_title": "Route 3, Mt. Moon & Cerulean City",
+  "objective": "Move West and North to reach the warp at (5,10) on MtMoon_B2F to access the Running Shoes and proceed to the basement warp.",
+  "checklist": [
+    {
+      "task": "Move West from (16,10) to (5,10)",
+      "done": false
+    },
+    {
+      "task": "Interact with warp at (5,10)",
+      "done": false
+    }
+  ],
+  "tactical_advice": "The warp at (5,10) is currently unreachable because you are at (16,10). You must move West 11 units. Do not attempt to 'enter_warp' until your coordinates are exactly (5,10).",
+  "reasoning": "Previous failures were due to attempting the warp from the wrong side of the map. Focus on Westward movement first.",
+  "updated_at": 1796944735.3864799
+}

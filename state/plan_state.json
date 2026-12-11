@@ -1,0 +1,18 @@
+{
+  "milestone_id": "02_mt_moon_to_cerulean",
+  "milestone_title": "Route 3, Mt. Moon & Cerulean City",
+  "objective": "Reach Cerulean City Pokemon Center",
+  "checklist": [
+    {
+      "task": "Exit Mt. Moon B2F",
+      "done": false
+    },
+    {
+      "task": "Reach Cerulean City",
+      "done": false
+    }
+  ],
+  "tactical_advice": "Interact at MtMoon_B1F(31,11) to exit B2F. Move to B1F door.",
+  "reasoning": "Blocked by wall at B2F. Use B1F door to exit.",
+  "updated_at": 1797014095.581541
+}

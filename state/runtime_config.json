@@ -1,0 +1,10 @@
+{
+  "ollama_host": "http://10.42.1.233:11435",
+  "planner_model": "gemma4:12b",
+  "executor_model": "gemma4:12b",
+  "emergency_model": "gemma4:12b",
+  "player_name": "FGAR",
+  "rival_name": "eWaste",
+  "names_confirmed": true,
+  "display_mode": "stream"
+}

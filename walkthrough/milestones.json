@@ -1,0 +1,483 @@
+{
+  "game": "Pokemon LeafGreen (USA/EU Rev 1 — BPGE)",
+  "version": "2.0",
+  "core_rules": {
+    "player_name": "Hugo",
+    "rival_name": "Clank",
+    "pokemon_nickname_theme": "Electrical components or assemblies picked on the fly (max 9 letters A-Z/a-z, e.g. Resistor, Capacitor, Inductor, Diode, Mosfet, Relay, Fuse, Solenoid, Breaker, Contactor, Busbar, Rectifier, Inverter, Heatsink, Backplane)",
+    "starter": "Squirtle (MIDDLE Poke Ball at (9,4) on Oak's table: (8,4)=Bulbasaur, (9,4)=Squirtle, (10,4)=Charmander)",
+    "core_team": [
+      "Blastoise (Starter carry: Surf, Ice Beam/Blizzard, Bite, Brick Break/Earthquake)",
+      "Pikachu_or_Jolteon (User wants Pikachu from Viridian Forest! Catch Pikachu if encountered, or get Jolteon in Celadon)",
+      "Diglett/Dugtrio (Diglett's Cave east of Vermilion for Lt. Surge — Ground immune to Electric)",
+      "Snorlax (Route 16 or 12 Lv.30 via Poke Flute: Body Slam, Shadow Ball, Brick Break/Earthquake, Strength)",
+      "HM_Cut_Helper (Paras/Bellsprout/Meowth: Cut — NEVER teach Cut/Flash to carry)",
+      "HM_Fly_Helper (Pidgey/Spearow/Doduo: Fly)"
+    ],
+    "gen3_mechanics": {
+      "physical_types": [
+        "Normal",
+        "Fighting",
+        "Flying",
+        "Poison",
+        "Ground",
+        "Rock",
+        "Bug",
+        "Ghost",
+        "Steel"
+      ],
+      "special_types": [
+        "Fire",
+        "Water",
+        "Grass",
+        "Electric",
+        "Psychic",
+        "Ice",
+        "Dragon",
+        "Dark"
+      ],
+      "immunities": [
+        "Electric 0x vs Ground",
+        "Ghost 0x vs Normal; Normal/Fighting 0x vs Ghost",
+        "Ground 0x vs Flying AND vs Levitate (Gastly, Haunter, Gengar, Koffing, Weezing)"
+      ],
+      "move_keep_rules": "Keep Water Gun->Surf, Bite, Ice Beam/Blizzard, Brick Break/Earthquake on Blastoise. Skip Rapid Spin/Protect/Rain Dance. Never overwrite Surf."
+    },
+    "global_habits": [
+      "Heal at Pokemon Center when lead HP < 50% or main move PP <= 5.",
+      "Train ALL caught party Pokemon evenly (not just the starter): switch lower-level party members into safe wild battles to gain EXP and evolve them.",
+      "Use Potions in boss battles if active Pokemon HP < 35%.",
+      "On Naming Screen preset list (NEW NAME/GREEN/RED), press A on NEW NAME first, then call enter_name('Hugo') or enter_name('Clank').",
+      "Saffron guards require TEA from Celadon Mansion 1F old lady (vending drinks do NOT work).",
+      "After Blaine (Badge #7), SAY NO to Bill so you skip Sevii Islands until post-game.",
+      "Fly to Pallet Town and Surf south on Route 21 to Cinnabar Island to skip Seafoam Islands."
+    ],
+    "starter_paths": {
+      "squirtle": "Oak's table (9,4) MIDDLE ball. Brock: Bubble Lv.13+ (2x vs Geodude/Onix) sweeps. Misty: Bite Lv.18 Wartortle (2x vs Starmie). Surge: do NOT use water; bring Diglett/Dugtrio. Erika: Bite/Ice Beam. Evolves Wartortle Lv.16, Blastoise Lv.36.",
+      "charmander": "Oak's table (10,4) RIGHT ball. Brock: Charmander loses to Rock; catch Mankey on Route 22 for Low Kick (2x) or reach Lv.13 for Metal Claw (2x) - never challenge Brock below Lv.14 without one. Misty: Charmeleon is weak to Water; use Bellsprout/Oddish or grind Lv.20. Surge: Ground helper only. Erika: Fire 2x, easy win.",
+      "bulbasaur": "Oak's table (8,4) LEFT ball. Brock: Vine Whip Lv.13 (2x vs Rock) sweeps. Misty: Ivysaur Razor Leaf Lv.16 (2x vs Water) wins. Surge: Ground helper. Erika: Grass vs Grass is slow - use Bite or a Flying mon."
+    },
+    "starter_note": "Whichever ball is taken, the run continues on that starter's path; the milestone steps name Blastoise only because Squirtle is the default pick."
+  },
+  "milestones": [
+    {
+      "id": "00_pallet_to_parcel",
+      "title": "New Game (Hugo/Clank), Starter & Oak's Parcel",
+      "badges_required": 0,
+      "target_locations": [
+        "Pallet Town",
+        "Route 1",
+        "Viridian City"
+      ],
+      "level_target": 7,
+      "completion_check": "In Viridian City or Pallet Town with the starter in party AND Oak's Parcel delivered (Pokedex obtained).",
+      "steps": [
+        "Title/Intro: press START/A -> NEW GAME -> Boy (A). On YOUR NAME? preset list press A on NEW NAME, call enter_name('Hugo'), press A (YES). On Rival preset list press A on NEW NAME, call enter_name('Clank'), press A (YES).",
+        "Player House 2F: walk to stairs at top-right -> 1F: walk south out front door into Pallet Town.",
+        "Walk north into Pallet Town's top-center tall grass gap -> Prof. Oak takes you to Oak's Lab.",
+        "Walk up-right to Oak's table -> interact_at(9,4) for the MIDDLE Poke Ball = Squirtle (8,4)=Bulbasaur, (9,4)=Squirtle, (10,4)=Charmander -> say YES to nickname and enter a unique electrical component name (Resistor, Capacitor, Inductor, Diode, Mosfet). Then follow the matching starter path in core_rules.starter_paths.",
+        "Walk south toward lab exit -> fight Rival Clank's starter (Lv.5) using Tackle: it always picks the type that beats yours.",
+        "Exit north onto Route 1 (grab free Potion from Mart clerk NPC along path) -> reach Viridian City and heal at southwest Center.",
+        "Enter Viridian Poke Mart (east, blue roof) -> clerk automatically hands you Oak's Parcel.",
+        "Return south via Route 1 ledges to Pallet Town -> Oak's Lab (southeast) -> talk to Oak for Pokedex + 5 Poke Balls -> return to Viridian City."
+      ],
+      "pitfalls": [
+        "Squirtle is the MIDDLE Poke Ball, NOT the rightmost ball.",
+        "On the naming preset menu press A on NEW NAME before calling enter_name.",
+        "You cannot pass the old man north of Viridian until Oak's Parcel is delivered."
+      ]
+    },
+    {
+      "id": "01_viridian_forest_to_brock",
+      "title": "Viridian Forest & Pewter Gym (Brock)",
+      "badges_required": 0,
+      "target_locations": [
+        "Route 2",
+        "Viridian Forest",
+        "Pewter City"
+      ],
+      "level_target": 13,
+      "completion_check": "Boulder Badge earned (badge_count >= 1).",
+      "steps": [
+        "If still in Viridian City, optionally buy Potions/Antidotes at Viridian Mart, then exit Viridian north onto Route 2. (If already on Route 2 or in Viridian Forest, NEVER backtrack south to Viridian City!)",
+        "Exit Viridian north (old man gives Teachy TV) -> Route 2 -> enter Viridian Forest gatehouse.",
+        "Viridian Forest: catch a Pikachu if encountered (~5% rare) using battle_catch (electrical component or assembly nickname).",
+        "Viridian Forest: exit north via Route2_ViridianForest_NorthEntrance using enter_warp(to='NorthEntrance') (A* pathfinder handles the forest maze automatically). Cure Poison if needed.",
+        "Enter Pewter City -> heal at south Pokemon Center. Train Squirtle to Lv.13+ (learn Water Gun replacing Tail Whip).",
+        "Enter Pewter Gym (northwest) -> defeat Brock: Geodude (Lv.12) and Onix (Lv.14) using Water Gun/Bubble (4x super effective)."
+      ],
+      "rewards": [
+        "Boulder Badge (#1)",
+        "TM39 Rock Tomb"
+      ],
+      "pitfalls": [
+        "Heal Poison in Viridian Forest before HP gets low; do not leave Pewter east before beating Brock."
+      ]
+    },
+    {
+      "id": "02_mt_moon_to_cerulean",
+      "title": "Route 3, Mt. Moon & Cerulean City",
+      "badges_required": 1,
+      "target_locations": [
+        "Route 3",
+        "Route 4",
+        "Mt. Moon",
+        "Cerulean City"
+      ],
+      "level_target": 18,
+      "completion_check": "Reached Cerulean City Pokemon Center with Wartortle (Lv.16+).",
+      "steps": [
+        "Exit Pewter City east onto Route 3 -> Oak's Aide gives Running Shoes.",
+        "Battle Route 3 trainers heading east/north to evolve Squirtle -> Wartortle (Lv.16). Heal at Mt. Moon Pokemon Center (Route 4 West).",
+        "Mt. Moon shortest path: 1F west then north to northwest ladder -> B1F short tunnel -> B2F east/north -> defeat Super Nerd, pick Helix or Dome Fossil -> northwest ladder up to B1F -> exit to Route 4 East.",
+        "Optional: catch Paras in Mt. Moon as an HM Cut helper.",
+        "Jump one-way ledges east across Route 4 into Cerulean City and heal at west-central Pokemon Center."
+      ],
+      "pitfalls": [
+        "Route 4 ledges are one-way east into Cerulean; heal at Mt. Moon Center before entering the cave."
+      ]
+    },
+    {
+      "id": "03_nugget_bridge_bill_misty",
+      "title": "Nugget Bridge, Bill & Cerulean Gym (Misty)",
+      "badges_required": 1,
+      "target_locations": [
+        "Cerulean City",
+        "Route 24",
+        "Route 25",
+        "Sea Cottage"
+      ],
+      "level_target": 22,
+      "completion_check": "Cascade Badge earned (badge_count >= 2) AND S.S. Ticket obtained from Bill.",
+      "steps": [
+        "Walk north onto Route 24 (Nugget Bridge) BEFORE Misty -> defeat Rival Clank (Pidgeotto 17, Abra 16, Rattata 15, Bulbasaur 18). Learn Bite at Lv.19 (replace Tackle).",
+        "Beat 5 bridge trainers + Rocket Grunt for Nugget (sell for $5,000). Catch Bellsprout in Route 24/25 grass (Cut helper + Grass backup).",
+        "Walk east across Route 25 to Sea Cottage -> talk to Bill, operate his PC, talk to Bill again -> receive S.S. Ticket.",
+        "Return to Cerulean, heal, buy 5 Super Potions. Ensure Wartortle is Lv.22+ (knows Bite).",
+        "Cerulean Gym (east-center) -> defeat Misty: Staryu (18) and Starmie (21) by spamming Bite (2x vs Starmie; heal below 40% HP if Water Pulse confuses).",
+        "Enter burgled house (northeast Cerulean), exit back wall hole, beat Rocket Grunt for TM28 Dig, head south onto Route 5."
+      ],
+      "rewards": [
+        "Cascade Badge (#2 - enables Cut)",
+        "S.S. Ticket",
+        "TM28 Dig"
+      ],
+      "pitfalls": [
+        "Helping Bill moves the Police Officer blocking the burgled house; do Nugget Bridge + Bill before Misty."
+      ]
+    },
+    {
+      "id": "04_ss_anne_and_surge",
+      "title": "Vermilion City, S.S. Anne (Cut), Diglett & Lt. Surge",
+      "badges_required": 2,
+      "target_locations": [
+        "Route 5",
+        "Route 6",
+        "Vermilion City",
+        "S.S. Anne",
+        "Diglett's Cave"
+      ],
+      "level_target": 25,
+      "completion_check": "Thunder Badge earned (badge_count >= 3) AND HM01 Cut obtained.",
+      "steps": [
+        "Route 5: enter small brick Underground Path house (east of Saffron's blocked gate) -> walk south to Route 6 -> enter Vermilion City and heal (northwest Center).",
+        "Walk south onto pier -> board S.S. Anne -> go up stairs to 2F -> walk west -> beat Rival Clank (Pidgeotto 19, Raticate 16, Kadabra 18, Ivysaur 20) -> go up stairs into Captain's Room -> talk to Captain for HM01 Cut -> exit ship.",
+        "Teach HM01 Cut to Bellsprout/Paras/Meowth (NEVER Wartortle).",
+        "Walk east onto Route 11 -> enter Diglett's Cave -> catch Diglett (Lv.18-22) or Dugtrio (Lv.29) — Ground is immune to Electric!",
+        "Cut bush southwest of Vermilion Center to enter Vermilion Gym.",
+        "Trash can puzzle: find Switch #1, then check immediately adjacent cans (up/down/left/right) for Switch #2.",
+        "Defeat Lt. Surge (Voltorb 21, Pikachu 18, Raichu 24) using Diglett Magnitude/Dig."
+      ],
+      "rewards": [
+        "Thunder Badge (#3 - enables Fly)",
+        "HM01 Cut",
+        "TM34 Shock Wave"
+      ],
+      "pitfalls": [
+        "S.S. Anne departs permanently after you exit with HM01 Cut; put Diglett first or switch it in vs Surge."
+      ]
+    },
+    {
+      "id": "05_rock_tunnel_to_celadon",
+      "title": "Rock Tunnel, Lavender Town & Celadon City",
+      "badges_required": 3,
+      "target_locations": [
+        "Route 9",
+        "Route 10",
+        "Rock Tunnel",
+        "Lavender Town",
+        "Route 8",
+        "Route 7",
+        "Celadon City"
+      ],
+      "level_target": 28,
+      "completion_check": "Reached Celadon City Pokemon Center.",
+      "steps": [
+        "Walk north via Route 6 -> Underground Path -> Route 5 -> Cerulean City and heal.",
+        "Cut bush east of Cerulean onto Route 9 -> Route 10 North -> heal at Rock Tunnel Pokemon Center.",
+        "Traverse Rock Tunnel using RAM collision map (1F northeast ladder -> B1F northwest ladder -> 1F central-west ladder -> B1F south-central ladder -> exit south to Route 10 South).",
+        "Heal in Lavender Town (do NOT climb Pokemon Tower yet—need Silph Scope first).",
+        "Go west onto Route 8 -> enter small brick Underground Path house (north of blocked Saffron gate) -> emerge on Route 7 -> enter Celadon City and heal (east Center)."
+      ],
+      "pitfalls": [
+        "Skip Pokemon Tower until after Celadon Rocket Hideout gives you the Silph Scope."
+      ]
+    },
+    {
+      "id": "06_celadon_upgrades_and_hideout",
+      "title": "Tea, Jolteon, HM02 Fly & Rocket Hideout (Silph Scope)",
+      "badges_required": 3,
+      "target_locations": [
+        "Celadon City",
+        "Celadon Mansion",
+        "Celadon Dept Store",
+        "Route 16",
+        "Rocket Hideout"
+      ],
+      "level_target": 32,
+      "completion_check": "Have Tea, Jolteon, HM02 Fly, and Silph Scope.",
+      "steps": [
+        "Celadon Mansion (center-north) 1F FRONT door: talk to old lady at table -> receive TEA (mandatory for Saffron gates).",
+        "Walk behind east Pokemon Center through north alley to Celadon Mansion BACK door -> climb to 4F -> take free Eevee (Lv.25).",
+        "Celadon Dept Store (far-west): 2F buy TM31 Brick Break + 10 Super Potions + 3 Escape Ropes; 4F buy 1x Thunderstone -> evolve Eevee into Jolteon and teach TM34 Shock Wave.",
+        "Exit west onto Route 16 -> Cut tree north of sleeping Snorlax -> pass gatehouse -> enter lone house -> get HM02 Fly -> teach to Pidgey/Spearow/Doduo.",
+        "Rocket Game Corner (south-center): beat Grunt guarding north poster -> inspect poster to open Rocket Hideout stairs.",
+        "Hideout path: B1F south stairs to B2F -> B2F spin-tile maze to northwest stairs to B3F -> B3F spin-tile maze to southeast stairs to B4F -> northwest room beat Grunt and PICK UP LIFT KEY on floor.",
+        "Backtrack B4F->B3F->B2F Elevator -> unlock with Lift Key -> ride to B4F -> beat 2 Grunts + Giovanni (Onix 25, Rhyhorn 24, Kangaskhan 29) -> PICK UP SILPH SCOPE on floor -> Escape Rope out."
+      ],
+      "rewards": [
+        "Tea",
+        "Jolteon",
+        "HM02 Fly",
+        "Silph Scope"
+      ],
+      "pitfalls": [
+        "Vending machine drinks do NOT open Saffron gates in LeafGreen — MUST get Tea from Celadon Mansion 1F.",
+        "Do NOT leave B4F before picking up the dropped Lift Key and Silph Scope off the floor!"
+      ]
+    },
+    {
+      "id": "07_celadon_gym_erika",
+      "title": "Celadon Gym (Erika)",
+      "badges_required": 3,
+      "target_locations": [
+        "Celadon City",
+        "Celadon Gym"
+      ],
+      "level_target": 34,
+      "completion_check": "Rainbow Badge earned (badge_count >= 4).",
+      "steps": [
+        "Heal in Celadon (northwest Center). Buy 2 Awakenings and 2 Full Heals: Erika opens with Sleep Powder.",
+        "Cut bush in southwest Celadon (HM helper, never the carry) -> enter Celadon Gym -> cut the inner bush.",
+        "Beat the two Gym trainers first, walking north past the flower beds: Beauty (Bellsprout/Oddish) then Lass (Oddish/Bellsprout). Grass/Poison - use a physical move to save special PP.",
+        "Defeat Erika: Victreebel 29, Tangela 24, Vileplume 29, all Grass/Poison. Fire 2x, Flying 2x, Psychic 2x; Water is resisted - do not lead Blastoise on special moves alone.",
+        "Cure sleep the turn it lands; Razor Leaf crits often, so heal below 60% instead of 40%.",
+        "Reward: Rainbow Badge (badge_count 4) + TM19 Giga Drain. Then south to Route 16 for Snorlax once the Poke Flute is held."
+      ],
+      "rewards": [
+        "Rainbow Badge (#4 - enables Strength)",
+        "TM19 Giga Drain"
+      ],
+      "pitfalls": [
+        "Sleep Powder + Razor Leaf is the whole threat; a sleeping Water starter loses the PP race.",
+        "Do not teach Cut to the carry - the HM helper does the cutting."
+      ]
+    },
+    {
+      "id": "08_pokemon_tower_poke_flute",
+      "title": "Pokemon Tower & Poke Flute",
+      "badges_required": 4,
+      "target_locations": [
+        "Lavender Town",
+        "Pokemon Tower"
+      ],
+      "level_target": 36,
+      "completion_check": "Poke Flute obtained from Mr. Fuji in his house.",
+      "steps": [
+        "Fly to Lavender Town and heal. Enter Pokemon Tower (east) with Silph Scope.",
+        "2F: Defeat Rival Clank (Pidgeotto 25, Growlithe 23, Exeggcute 22, Kadabra 20, Ivysaur 25).",
+        "Climb 3F-5F (step on 5F glowing healing pad in center for free full heal).",
+        "6F stairs: Defeat revealed Marowak (Lv.30, uncatchable) with Water moves.",
+        "7F: Beat 3 Rocket Grunts -> talk to Mr. Fuji -> auto-teleport to Fuji's House -> talk to Mr. Fuji AGAIN inside his house for POKE FLUTE."
+      ],
+      "rewards": [
+        "Poke Flute"
+      ],
+      "pitfalls": [
+        "Must talk to Mr. Fuji a second time inside his house to receive the Poke Flute."
+      ]
+    },
+    {
+      "id": "09_saffron_silph_co_and_sabrina",
+      "title": "Saffron Unlock, Silph Co. (Shortest Path) & Sabrina",
+      "badges_required": 4,
+      "target_locations": [
+        "Saffron City",
+        "Silph Co.",
+        "Saffron Gym"
+      ],
+      "level_target": 43,
+      "completion_check": "Silph Co. cleared (Master Ball) AND Marsh Badge earned (badge_count >= 5).",
+      "steps": [
+        "Enter any Saffron gatehouse with Tea -> permanently opens all 4 Saffron gates. Heal at southeast Center.",
+        "Optional before Silph/Sabrina: Fly to Celadon -> Route 16 -> use Poke Flute on Snorlax (Lv.30) and catch it (crushes Sabrina & Agatha!).",
+        "Silph Co. 5F Card Key warp-bounce trick: Elevator to 5F -> walk west then south down narrow hallway -> beat Grunt -> step onto bottom-left teleporter pad (warps to 9F) -> IMMEDIATELY step back onto the exact same pad -> lands next to CARD KEY on 5F -> pick it up!",
+        "Elevator to 3F -> HEAL party -> walk west, unlock electronic door with Card Key -> step on warp pad inside -> warps to 7F.",
+        "7F: Defeat Rival Clank (Pidgeot 37, Growlithe 38, Exeggcute 35, Alakazam 35, Venusaur 40). Step on second warp pad in same room -> warps to 11F.",
+        "11F: Beat Grunt, unlock boardroom, defeat Giovanni (Nidorino 37, Kangaskhan 35, Rhyhorn 37, Nidoqueen 41) -> talk to President for Master Ball -> Escape Rope out.",
+        "Saffron Gym (northeast) exact shortest warp path: Entrance warp -> Top-Right -> Top-Left -> Bottom-Left -> Bottom-Left -> Sabrina!",
+        "Defeat Sabrina (Kadabra 38, Mr. Mime 37, Venomoth 38, Alakazam 43) using Physical moves (Snorlax Body Slam/Shadow Ball) or Blastoise Bite."
+      ],
+      "rewards": [
+        "Master Ball",
+        "Marsh Badge (#6)",
+        "TM04 Calm Mind"
+      ],
+      "pitfalls": [
+        "On Silph Co. 5F you MUST step onto the bottom-left warp pad and immediately step back onto it to reach the Card Key.",
+        "Use Physical moves (Normal/Ghost/Fighting) vs Sabrina's Psychic team."
+      ]
+    },
+    {
+      "id": "10_fuchsia_safari_and_koga",
+      "title": "Fuchsia City, Safari Zone (Surf + Strength) & Koga",
+      "badges_required": 5,
+      "target_locations": [
+        "Route 12",
+        "Route 13",
+        "Route 14",
+        "Route 15",
+        "Fuchsia City",
+        "Safari Zone",
+        "Fuchsia Gym"
+      ],
+      "level_target": 45,
+      "completion_check": "Have HM03 Surf, HM04 Strength, and Soul Badge (badge_count >= 6).",
+      "steps": [
+        "Fly to Lavender -> walk south down Route 12 -> wake Snorlax Lv.30 with Poke Flute (catch if you missed Route 16's!) -> continue via Routes 13-15 to Fuchsia City (no Bike needed!). Heal.",
+        "Safari Zone ($500, 500-step limit — direct loop): Center -> exit East into Area 1 -> upper-left exit into Area 2 (North) -> lower-left/west exit into Area 3 (West).",
+        "Area 3 (West): pick up GOLD TEETH item ball (south/east bend), then enter Secret House (northwest) -> talk to man for HM03 SURF. Exit.",
+        "Warden's House (southeast Fuchsia, east of Center): return Gold Teeth -> receive HM04 STRENGTH.",
+        "Teach HM03 Surf to Blastoise (replace Water Gun) and HM04 Strength to Snorlax/helper.",
+        "Fuchsia Gym (southwest — hug outer right/top wall around invisible walls): defeat Koga (Koffing 37, Muk 39, Koffing 37, Weezing 43) with Blastoise Surf (Levitate makes Koffing/Weezing immune to Ground!)."
+      ],
+      "rewards": [
+        "HM03 Surf",
+        "HM04 Strength",
+        "Soul Badge (#5 - enables Surf)",
+        "TM06 Toxic"
+      ],
+      "pitfalls": [
+        "Follow Center -> East -> North -> West directly in Safari Zone so you don't run out of 500 steps."
+      ]
+    },
+    {
+      "id": "11_cinnabar_mansion_and_blaine",
+      "title": "Pallet Town Surf Shortcut, Pokemon Mansion & Blaine",
+      "badges_required": 6,
+      "target_locations": [
+        "Pallet Town",
+        "Route 21",
+        "Cinnabar Island",
+        "Pokemon Mansion",
+        "Cinnabar Gym"
+      ],
+      "level_target": 48,
+      "completion_check": "Volcano Badge earned (badge_count >= 7) and Bill's Sevii Islands invite declined (NO).",
+      "steps": [
+        "SKIP SEAFOAM ISLANDS: Fly to Pallet Town -> walk to south shore -> Surf south down Route 21 straight to Cinnabar Island. Heal.",
+        "Pokemon Mansion (northwest) exact Secret Key path: 1F north first stairs -> 2F east/north Mewtwo statue switch ON -> stairs to 3F -> 3F Mewtwo statue switch -> drop down LEFT (westernmost) balcony hole -> isolated 1F stairs down to B1F -> B1F Mewtwo statue switch -> pick up SECRET KEY on far-west table (+ optional TM14 Blizzard). Escape Rope out.",
+        "Unlock Cinnabar Gym (northeast) with Secret Key. Answer all 6 Quiz Machines to skip trainers: YES, NO, NO, NO, YES, NO.",
+        "Defeat Blaine (Growlithe 42, Ponyta 40, Rapidash 42, Arcanine 47) — Blastoise Surf sweeps easily.",
+        "CRITICAL outside gym: Bill asks you to go to Sevii Islands — ANSWER NO! Go straight to Viridian Gym."
+      ],
+      "rewards": [
+        "Volcano Badge (#7)",
+        "TM38 Fire Blast"
+      ],
+      "pitfalls": [
+        "Saying YES to Bill traps you on Sevii Islands 1-3 before Viridian Gym & Elite Four.",
+        "Drop down the LEFT hole on Pokemon Mansion 3F, not the right hole."
+      ]
+    },
+    {
+      "id": "12_viridian_gym_giovanni",
+      "title": "Viridian Gym (Giovanni)",
+      "badges_required": 7,
+      "target_locations": [
+        "Viridian City",
+        "Viridian Gym"
+      ],
+      "level_target": 51,
+      "completion_check": "Earth Badge earned (badge_count == 8).",
+      "steps": [
+        "Viridian Gym needs 7 badges; the guard refuses entry earlier - do not route here before badge 7.",
+        "Fly to Viridian City, heal, then enter the Gym in the northeast corner.",
+        "Spin tiles: go north from the door, take the first spin tile east, then the tile south; this reaches the northwest chamber with Giovanni. Do not chase the wall tiles - they loop.",
+        "Trainers on the way: Cooltrainer (Rhyhorn/Sandslash) and Blackbelt (Machoke) - Surf or Psychic handles both.",
+        "Defeat Giovanni: Rhyhorn 45, Dugtrio 42, Nidoqueen 44, Nidoking 45, Rhydon 50 - all weak to Water/Grass, so Surf sweeps; never send an Electric type.",
+        "Earthquake hits hard: heal above 60% HP, keep a Grass or Water mon in front.",
+        "Reward: Earth Badge (badge_count 8) + TM26 Earthquake. Then Route 22 rival battle and Victory Road."
+      ],
+      "rewards": [
+        "Earth Badge (#8)",
+        "TM26 Earthquake"
+      ],
+      "pitfalls": [
+        "Entry is gated on 7 badges; the door handler silently refuses early attempts.",
+        "Electric types are immune-bait here: Dugtrio and Rhydon take nothing from Thunderbolt."
+      ]
+    },
+    {
+      "id": "13_route22_and_victory_road",
+      "title": "Route 22 Rival & Victory Road",
+      "badges_required": 8,
+      "target_locations": [
+        "Route 22",
+        "Route 23",
+        "Victory Road",
+        "Indigo Plateau"
+      ],
+      "level_target": 56,
+      "completion_check": "Reached Indigo Plateau Pokemon Center.",
+      "steps": [
+        "Heal in Viridian; confirm party has HM03 Surf + HM04 Strength and stock Hyper Potions/Revives.",
+        "Exit Viridian west onto Route 22 -> defeat Rival Clank (Pidgeot 47, Rhyhorn 45, Growlithe 45, Exeggcute 45, Alakazam 47, Venusaur 53).",
+        "Enter Reception Gate -> walk north up Route 23 (8 badge checks + Surf across water) -> enter Victory Road.",
+        "Victory Road 1F: push boulder onto center-north floor switch -> stairs to 2F.",
+        "Victory Road 2F: push lower-left boulder onto floor switch -> head east/north to ladder to 3F.",
+        "Victory Road 3F: push upper-right boulder onto switch -> push far-west boulder DOWN HOLE to 2F -> return to 2F -> push dropped boulder east onto final floor switch -> climb out to Route 23 North -> Indigo Plateau."
+      ],
+      "pitfalls": [
+        "If a boulder gets wedged in a corner, leave the floor via a ladder and re-enter to reset boulders."
+      ]
+    },
+    {
+      "id": "14_elite_four_and_champion",
+      "title": "Indigo Plateau — Elite Four & Champion Clank",
+      "badges_required": 8,
+      "target_locations": [
+        "Indigo Plateau"
+      ],
+      "level_target": 60,
+      "completion_check": "Defeated Champion Clank and entered Hall of Fame!",
+      "steps": [
+        "Level check: Blastoise Lv.58+, Jolteon Lv.54+, Snorlax Lv.52+. Teach TM26 Earthquake (Snorlax/Blastoise) and Ice Beam/Blizzard (Blastoise). Grind in Victory Road if underleveled.",
+        "Indigo Plateau Mart: spend remaining cash on 25-30 Full Restores/Hyper Potions + 15-20 Revives. Keep Elixirs/Ethers for Surf/Ice Beam PP.",
+        "Heal entire party to 100% HP and cure status between EVERY battle!",
+        "1. Lorelei (Dewgong 52, Cloyster 51, Slowbro 52, Jynx 54, Lapras 54): Jolteon Thunderbolt/Shock Wave sweeps Water/Ice; Snorlax/Blastoise vs Jynx.",
+        "2. Bruno (Onix 51, Hitmonchan 53, Hitmonlee 53, Onix 54, Machamp 56): Blastoise Surf sweeps.",
+        "3. Agatha (Gengar 54, Golbat 54, Haunter 53, Arbok 58, Gengar 60): Snorlax Shadow Ball (Physical! Ghost-immune!) beats Gengar/Haunter (Levitate blocks Ground!); Earthquake vs Arbok; Jolteon vs Golbat.",
+        "4. Lance (Gyarados 56, Dragonair 54, Dragonair 54, Aerodactyl 58, Dragonite 60): Jolteon vs Gyarados & Aerodactyl; Blastoise Ice Beam/Blizzard vs Dragonairs & Dragonite (4x).",
+        "5. Champion Clank (Pidgeot 59, Alakazam 57, Rhydon 59, Gyarados 58, Arcanine 61, Venusaur 63): Jolteon vs Pidgeot & Gyarados; Snorlax Shadow Ball/Body Slam vs Alakazam; Blastoise Surf vs Rhydon & Arcanine; Blastoise Ice Beam/Blizzard vs Venusaur."
+      ],
+      "rewards": [
+        "Hall of Fame — Game Complete!"
+      ],
+      "pitfalls": [
+        "NEVER walk into the next Elite Four room before healing HP, status, and PP from your Bag.",
+        "Gengar and Haunter have Levitate — never use Earthquake on them!"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.kiosk-profile/
+roms/*.gba
+roms/*.sav
+*.gba
+*.sav
+state/*.ss1*
+state/*.png
+state/*.log
+state/archive_*/
+state/run_log*.jsonl
+state/llm_metrics*.jsonl
