@@ -1,4 +1,12 @@
-"""Central configuration for Pokemon LeafGreen AI on Surface Go + Remote P5000 Ollama."""
+"""Central configuration for Pokemon LeafGreen AI on Surface Go + Remote P5000 Ollama.
+
+CODE QUALITY NOTE:
+- Runtime paths, model names, budgets, and intervals are centralized here with env overrides.
+- Network defaults (`10.42.1.233:11434`) assume a local LAN Ollama server; override via
+  `OLLAMA_HOST`, `OLLAMA_FALLBACK_HOST`, or `state/runtime_config.json` in other environments.
+- Consider migrating runtime-mutable settings into a typed config dataclass/schema
+  so `runtime_config.json` overrides and env vars share one validation path.
+"""
 
 import os
 from pathlib import Path

@@ -1,4 +1,12 @@
-"""Exact Pokemon LeafGreen (US/EU Rev 1 — BPGE) RAM state decoder & warp-safe A* pathfinder."""
+"""Exact Pokemon LeafGreen (US/EU Rev 1 — BPGE) RAM state decoder & warp-safe A* pathfinder.
+
+CODE QUALITY NOTE:
+- 1,181 LOC combining three distinct responsibilities:
+  1. Low-level GBA RAM decoding (`read_state`, ~439 LOC).
+  2. Grid A* pathfinding (`find_path`, ~125 LOC).
+  3. UI/HTML formatting (`render_hud_html`, ~51 LOC) — presentation logic mixed into RAM layer.
+- Addresses are tied to `BPGE` Rev 1 (`pokeleafgreen_rev1.sym`); verify symbol offsets if porting.
+"""
 
 from __future__ import annotations
 
@@ -868,6 +876,7 @@ class LeafGreenRAMReader:
             rows.append("".join(row))
         return "\n".join(rows)
 
+    # CODE QUALITY: Presentation helper embedded in RAM decoder module; candidate to move to `hud.py` / `web_ui.py`.
     def render_hud_html(self, state: GameState, visited: Optional[Set[Tuple[int, int]]] = None) -> str:
         """Render a rich 19x13 color-coded HTML map showing terrain, objects, and explored tiles."""
         if not state.vmap_tiles or state.vmap_w <= 0:

@@ -1,4 +1,12 @@
-"""Dual-model remote Ollama client: Strategist/Planner (12B) + Fast Executor (4B)."""
+"""Dual-model remote Ollama client: Strategist/Planner (12B) + Fast Executor (4B).
+
+CODE QUALITY NOTE:
+- 1,021 LOC handling HTTP transport, prompt-budget compaction, JSON parsing/repair,
+  vision fallback, and token/latency metrics logging (`state/llm_metrics.jsonl`).
+- `run_planner` (~156 LOC), `run_executor` (~176 LOC), and `build_planner_brief` (~143 LOC)
+  share similar prompt-trimming and retry patterns; keep token-budget invariants covered by
+  `tests/test_journal_and_brief.py` when refactoring.
+"""
 
 from __future__ import annotations
 

@@ -89,3 +89,8 @@ ssh freegeek@10.42.1.67 "cd ~/Desktop/pokemon-leafgreen-ai && DISPLAY=:0 nohup .
 ```bash
 ssh freegeek@10.42.1.67 "pkill -f '[w]ebstream.py' || true; sleep 0.5; cd ~/Desktop/pokemon-leafgreen-ai && cp state/autosave.ss1.bak state/autosave.ss1 && DISPLAY=:0 nohup ./webstream.sh > state/webstream.log 2>&1 < /dev/null &"
 ```
+
+## 6. Code Quality & Documentation References
+- **User Guide**: [README.md](README.md) — setup, ROM placement, runtime modes, env vars, and endpoints.
+- **Code Quality Audit**: [CODE_QUALITY.md](CODE_QUALITY.md) — static LOC/complexity metrics, broad-exception hotspots (`src/agent_loop.py`, `src/web_stream.py`), mixed-concern notes (`src/leafgreen_ram.py`), and safe refactoring roadmap.
+- **Inline Markers**: Key hotspots carry `# CODE QUALITY:` comments in `src/agent_loop.py`, `src/leafgreen_ram.py`, `src/ollama_brain.py`, `src/web_stream.py`, and `src/config.py`. Always keep `python3 -m py_compile src/*.py && python3 -m unittest discover -s tests -v` green after any edit.

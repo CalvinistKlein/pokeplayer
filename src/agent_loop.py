@@ -1,4 +1,14 @@
-"""Background AI agent loop connecting mGBA RAM state, WorldMemory, A* pathfinder, and dual Ollama models."""
+"""Background AI agent loop connecting mGBA RAM state, WorldMemory, A* pathfinder, and dual Ollama models.
+
+CODE QUALITY NOTE:
+- Hotspot module (2,820 LOC; 12 broad `except Exception` handlers).
+- `AgentWorker._run_iteration` (~768 LOC) and `AgentWorker._execute_tool` (~863 LOC) combine
+  loop orchestration, battle dispatch, menu/UI recovery, pathfinding, and tool execution.
+- Refactoring target: split battle/menu handlers, movement/warp tools, and planner/executor
+  dispatch into dedicated helper modules while keeping `AgentWorker` as a thin coordinator.
+- Guard invariant: non-LLM steps (battles, deterministic handlers) leave `eres = None`;
+  always guard `eres` before reading attributes.
+"""
 
 from __future__ import annotations
 
@@ -424,6 +434,10 @@ class AgentWorker(QThread):
                 self.log_entry.emit("ERR", "AgentLoop Exception", str(exc))
                 time.sleep(2.0)
 
+    # CODE QUALITY: Long method (~768 LOC). Coordinates RAM polling, battle/UI dispatch,
+    # planner/executor calls, journal/world-memory updates, autosave, and run logging.
+    # Extract per-phase helpers (e.g. `_step_battle`, `_step_planner`, `_record_step`) carefully
+    # while preserving `eres = None` guards on deterministic/non-LLM paths.
     def _run_iteration(self) -> None:
         while not self._stop_flag:
             self._sync_web_overrides()
@@ -1693,6 +1707,8 @@ class AgentWorker(QThread):
                 return f"reject(walk_to({tx},{ty}): too far from ({state.x},{state.y}))"
         return None
 
+    # CODE QUALITY: Long method (~863 LOC). Dispatches all spatial, interaction, menu, and
+    # party tools. Good candidate for a command-registry/handler-table refactor per tool group.
     def _execute_tool(self, state: GameState, action: Dict[str, Any], targets: Dict[str, Any]) -> str:
         tool = str(action.get("tool", "press")).lower()
         forbid_warps = self.memory.get_forbidden_warps(state, self.step_count, self.plan.objective)

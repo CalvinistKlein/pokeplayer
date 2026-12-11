@@ -11,6 +11,12 @@ Open it in any browser on the LAN, or fullscreen kiosk on the box itself.
 
     python3 web_stream.py            # http://0.0.0.0:8780
     WEB_STREAM_PORT=9000 python3 web_stream.py
+
+CODE QUALITY NOTE:
+- 820 LOC mixing Qt emulator loop (`QTimer`), `ThreadingHTTPServer` handlers, X11/wmctrl
+  kiosk management (`move_kiosk`), and inline HTML/JS UI.
+- Contains 11 broad `except Exception` blocks; narrow catch clauses and log failures
+  explicitly when modifying HTTP or X11 integration paths.
 """
 
 from __future__ import annotations
